@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f3ec">
+  <title>MBELEI SEC SCHOOL CLASS 2021 | Online Voting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Core theme and page layout */
+    :root {
+      color-scheme: light;
+      --ink: #2b241f;
+      --muted: #766c63;
+      --primary: #754725;
+      --primary-dark: #57331d;
+      --surface: #ffffff;
+      --line: #e9e1d9;
+      --success: #16794a;
+      --danger: #b42338;
+      --shadow: 0 24px 70px rgba(81, 53, 32, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      padding: 48px 20px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(211, 176, 145, 0.34), transparent 38%),
+        radial-gradient(ellipse at 90% 92%, rgba(218, 202, 180, 0.32), transparent 36%),
+        linear-gradient(135deg, #fcf8f3 0%, #f8f3ec 55%, #f4f0e9 100%);
+      font-family: "Inter", "Segoe UI", sans-serif;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .shell {
+      width: min(100%, 900px);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 12px;
+      color: #fff;
+      background: linear-gradient(145deg, #a8754d, #684024);
+      box-shadow: 0 7px 16px rgba(117, 71, 37, 0.24);
+      font-size: 19px;
+    }
+
+    .local-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid rgba(117, 71, 37, 0.14);
+      border-radius: 999px;
+      color: #755336;
+      background: rgba(255, 255, 255, 0.7);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .local-badge::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #45b982;
+      content: "";
+    }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      border-radius: 24px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 40px 44px 36px;
+      color: #fff;
+      background: linear-gradient(120deg, #684024 0%, #805331 55%, #996b47 100%);
+    }
+
+    .hero::after {
+      position: absolute;
+      top: -105px;
+      right: -40px;
+      width: 300px;
+      height: 300px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 50%;
+      box-shadow: 0 0 0 32px rgba(255, 255, 255, 0.045), 0 0 0 68px rgba(255, 255, 255, 0.035);
+      content: "";
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 580px;
+      margin: 0;
+      font-size: clamp(30px, 5vw, 43px);
+      letter-spacing: -0.055em;
+      line-height: 1.12;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      margin: 14px 0 0;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 280px;
+      gap: 36px;
+      padding: 36px 44px 40px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -0.04em;
+    }
+
+    .section-copy {
+      margin: 7px 0 22px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .field-label,
+    .candidate-legend {
+      display: block;
+      margin-bottom: 9px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .text-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      outline: none;
+      color: var(--ink);
+      background: #fcfcfe;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .text-input::placeholder {
+      color: #a4a7b6;
+    }
+
+    .text-input:focus {
+      border-color: #a8754d;
+      box-shadow: 0 0 0 4px rgba(117, 71, 37, 0.12);
+    }
+
+    fieldset {
+      min-width: 0;
+      margin: 24px 0 0;
+      padding: 0;
+      border: 0;
+    }
+
+    .candidate-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .candidate-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 56px;
+      padding: 10px 13px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      cursor: pointer;
+      transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+    }
+
+    .candidate-option:hover {
+      transform: translateY(-1px);
+      border-color: #d7c0aa;
+      background: #fffcf8;
+    }
+
+    .candidate-option:has(input:checked) {
+      border-color: #a8754d;
+      background: #fbf4ed;
+    }
+
+    .candidate-option input {
+      width: 17px;
+      height: 17px;
+      margin: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .candidate-name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 17px;
+      border: 0;
+      border-radius: 11px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+    }
+
+    .button:focus-visible {
+      outline: 3px solid rgba(117, 71, 37, 0.28);
+      outline-offset: 3px;
+    }
+
+    .button-primary {
+      width: 100%;
+      margin-top: 21px;
+      color: #fff;
+      background: linear-gradient(110deg, #684024, #8b5a35);
+      box-shadow: 0 9px 18px rgba(117, 71, 37, 0.2);
+    }
+
+    .button-primary:hover {
+      box-shadow: 0 12px 22px rgba(117, 71, 37, 0.28);
+    }
+
+    .sidebar-stack {
+      display: grid;
+      align-self: start;
+      gap: 14px;
+    }
+
+    .side-note {
+      align-self: start;
+      margin-top: 5px;
+      padding: 19px;
+      border: 1px solid #eee4da;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #fcf8f3, #f9f5ef);
+    }
+
+    .side-note-icon {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 13px;
+      place-items: center;
+      border-radius: 10px;
+      color: #754725;
+      background: #f0e4d8;
+      font-size: 16px;
+    }
+
+    .side-note h3 {
+      margin: 0 0 7px;
+      font-size: 13px;
+    }
+
+    .side-note p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .leaders-card {
+      padding: 19px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--surface);
+      box-shadow: 0 10px 24px rgba(81, 53, 32, 0.06);
+    }
+
+    .leaders-card > h2 {
+      margin-bottom: 16px;
+      font-size: 16px;
+    }
+
+    .leader-group + .leader-group {
+      margin-top: 15px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .leader-group h3 {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0 0 7px;
+      color: #694325;
+      font-size: 12px;
+      text-transform: capitalize;
+    }
+
+    .leader-group p,
+    .leader-group ol {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .leader-group ol {
+      padding-left: 26px;
+    }
+
+    .notice {
+      min-height: 20px;
+      margin: 12px 0 0;
+      color: var(--success);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .notice[data-kind="error"] {
+      color: var(--danger);
+    }
+
+    .change-vote-button {
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .change-vote-button[hidden] {
+      display: none;
+    }
+
+    /* Results panel and CSS-based vote bars */
+    .results {
+      margin-top: 22px;
+      padding: 30px 36px 34px;
+      animation: rise-in 240ms ease both;
+    }
+
+    .results[hidden] {
+      display: none;
+    }
+
+    .results-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 21px;
+    }
+
+    .results-header p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .total-pill {
+      flex: 0 0 auto;
+      padding: 8px 11px;
+      border-radius: 999px;
+      color: #755336;
+      background: #f3e9df;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .winner-box {
+      margin-bottom: 23px;
+      padding: 15px 17px;
+      border: 1px solid #dcefe5;
+      border-radius: 13px;
+      background: #f4fbf7;
+    }
+
+    .winner-label {
+      margin: 0 0 5px;
+      color: #62846f;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .winner-name {
+      margin: 0;
+      color: #176f45;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .result-list {
+      display: grid;
+      gap: 18px;
+    }
+
+    .voter-directory {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .voter-directory h3 {
+      margin: 0 0 12px;
+      font-size: 13px;
+    }
+
+    .voter-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .voter-list li {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #555970;
+      background: #fafafe;
+      font-size: 11px;
+    }
+
+    .result-topline {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .result-name {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .result-count {
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .bar-track {
+      overflow: hidden;
+      height: 9px;
+      border-radius: 999px;
+      background: #f0f0f6;
+    }
+
+    .bar-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #684024, #a8754d);
+      transition: width 550ms cubic-bezier(0.2, 0.75, 0.25, 1);
+    }
+
+    .bar-fill.is-winner {
+      background: linear-gradient(90deg, #22a267, #55c58c);
+    }
+
+    .results-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .button-secondary {
+      border: 1px solid var(--line);
+      color: #5e5147;
+      background: #fff;
+    }
+
+    .button-secondary:hover {
+      background: #faf6f1;
+    }
+
+    .show-results-button {
+      width: 100%;
+      margin-top: 16px;
+    }
+
+    .footnote {
+      margin: 17px 4px 0;
+      color: #81859a;
+      font-size: 11px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 24px 14px;
+      }
+
+      .hero {
+        padding: 32px 26px 29px;
+      }
+
+      .content {
+        grid-template-columns: 1fr;
+        gap: 23px;
+        padding: 28px 26px 30px;
+      }
+
+      .side-note {
+        margin-top: 0;
+      }
+
+      .results {
+        padding: 25px 24px 27px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .local-badge {
+        padding: 7px 9px;
+        font-size: 10px;
+      }
+
+      .brand {
+        font-size: 13px;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+      }
+
+      .hero,
+      .content {
+        padding-right: 20px;
+        padding-left: 20px;
+      }
+
+      .results {
+        padding-right: 18px;
+        padding-left: 18px;
+      }
+
+      .results-footer .button {
+        padding: 0 12px;
+        font-size: 11px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✓</span>
+        <span>MBELEI SEC SCHOOL CLASS 2021</span>
+      </div>
+      <span class="local-badge">Local demo</span>
+    </header>
+
+    <section class="card" aria-labelledby="page-title">
+      <div class="hero">
+        <p class="eyebrow">Your voice matters</p>
+        <h1 id="page-title">Choose the next community representative.</h1>
+        <p class="hero-copy">Cast your vote for one candidate. Every choice counts, so take a moment to make yours.</p>
+      </div>
+
+      <div class="content">
+        <section aria-labelledby="vote-heading">
+          <h2 id="vote-heading">Cast your vote</h2>
+          <p class="section-copy">Enter your name or member ID, then select one candidate below.</p>
+
+          <form id="vote-form">
+            <label class="field-label" for="voter-id">Your name or member ID</label>
+            <input
+              class="text-input"
+              id="voter-id"
+              name="voterId"
+              type="text"
+              maxlength="80"
+              autocomplete="off"
+              placeholder="Enter your name or member ID"
+              required
+            >
+
+            <fieldset>
+              <legend class="candidate-legend">Select a candidate</legend>
+              <div class="candidate-list">
+                <label class="candidate-option">
+                  <input type="radio" name="candidate" value="amina" required>
+                  <span class="candidate-name">Amina Hassan</span>
+                </label>
+                <label class="candidate-option">
+                  <input type="radio" name="candidate" value="juma">
+                  <span class="candidate-name">Juma Mwinyi</span>
+                </label>
+                <label class="candidate-option">
+                  <input type="radio" name="candidate" value="neema">
+                  <span class="candidate-name">Neema Joseph</span>
+                </label>
+                <label class="candidate-option">
+                  <input type="radio" name="candidate" value="baraka">
+                  <span class="candidate-name">Baraka Mushi</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <button class="button button-primary" type="submit">Cast Vote <span aria-hidden="true">→</span></button>
+            <p class="notice" id="vote-message" role="status" aria-live="polite"></p>
+            <button class="button button-secondary change-vote-button" id="change-vote" type="button" hidden>Change my vote</button>
+          </form>
+        </section>
+
+        <aside class="sidebar-stack">
+          <div class="side-note">
+            <span class="side-note-icon" aria-hidden="true">◎</span>
+            <h3>One vote per device</h3>
+            <p>This browser can submit one vote only. The original voter can change their choice later.</p>
+            <button class="button button-secondary show-results-button" id="show-results" type="button">Show Results</button>
+          </div>
+          <section class="leaders-card" aria-labelledby="leaders-heading">
+            <h2 id="leaders-heading">Current Leaders</h2>
+            <div class="leader-group">
+              <h3><span aria-hidden="true">✅</span> Chairman</h3>
+              <p>ATHUMANI L.</p>
+            </div>
+            <div class="leader-group">
+              <h3><span aria-hidden="true">✅</span> Secretary</h3>
+              <ol>
+                <li>WAZIRI A.</li>
+                <li>BITE E.</li>
+              </ol>
+            </div>
+            <div class="leader-group">
+              <h3><span aria-hidden="true">✅</span> Accountant</h3>
+              <ol>
+                <li>REGINA E.</li>
+                <li>JOSEPH O.</li>
+              </ol>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section class="card results" id="results-panel" aria-labelledby="results-heading" hidden>
+      <div class="results-header">
+        <div>
+          <h2 id="results-heading">Voting results</h2>
+          <p>Votes and percentages update as they are cast.</p>
+        </div>
+        <span class="total-pill" id="total-votes">0 votes</span>
+      </div>
+      <div class="winner-box" aria-live="polite">
+        <p class="winner-label">Leading candidate</p>
+        <p class="winner-name" id="winner-name">No votes yet</p>
+      </div>
+      <div class="result-list" id="result-list" aria-label="Candidate vote totals"></div>
+      <section class="voter-directory" aria-labelledby="voters-heading">
+        <h3 id="voters-heading">Members who have voted</h3>
+        <ul class="voter-list" id="voter-list"></ul>
+      </section>
+      <div class="results-footer">
+        <button class="button button-secondary" id="hide-results" type="button">Hide Results</button>
+      </div>
+    </section>
+
+    <p class="footnote">Demo only: browser storage cannot verify voter identity or sync votes between devices. A real election needs trusted authentication and server-side storage.</p>
+  </main>
+
+  <script>
+    // Candidate data and the localStorage key used by this demo.
+    const candidates = [
+      { id: "amina", name: "Amina Hassan" },
+      { id: "juma", name: "Juma Mwinyi" },
+      { id: "neema", name: "Neema Joseph" },
+      { id: "baraka", name: "Baraka Mushi" }
+    ];
+    const STORAGE_KEY = "community-choice-votes-v1";
+
+    const form = document.getElementById("vote-form");
+    const voterInput = document.getElementById("voter-id");
+    const voteMessage = document.getElementById("vote-message");
+    const changeVoteButton = document.getElementById("change-vote");
+    const submitButton = form.querySelector('button[type="submit"]');
+    const resultsPanel = document.getElementById("results-panel");
+    const resultList = document.getElementById("result-list");
+    const voterList = document.getElementById("voter-list");
+    const totalVotes = document.getElementById("total-votes");
+    const winnerName = document.getElementById("winner-name");
+    let editingVoterKey = null;
+
+    // Read stored ballots and reject malformed or unsupported data.
+    function getVotes() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === null) return [];
+
+      const votes = JSON.parse(saved);
+      if (!Array.isArray(votes)) {
+        throw new Error("Saved votes have an unexpected format.");
+      }
+
+      return votes.filter((vote) =>
+        vote &&
+        typeof vote.voterKey === "string" &&
+        typeof vote.candidateId === "string" &&
+        candidates.some((candidate) => candidate.id === vote.candidateId)
+      );
+    }
+
+    function setMessage(message, kind) {
+      voteMessage.textContent = message;
+      voteMessage.dataset.kind = kind || "success";
+    }
+
+    // Rebuild the summary from saved ballots so totals always stay in sync.
+    function renderResults() {
+      const votes = getVotes();
+      const counts = Object.fromEntries(candidates.map((candidate) => [candidate.id, 0]));
+      votes.forEach((vote) => { counts[vote.candidateId] += 1; });
+
+      const total = votes.length;
+      const highest = Math.max(0, ...Object.values(counts));
+      const leaders = total === 0
+        ? []
+        : candidates.filter((candidate) => counts[candidate.id] === highest);
+
+      totalVotes.textContent = `${total} ${total === 1 ? "vote" : "votes"}`;
+      winnerName.textContent = leaders.length
+        ? leaders.map((candidate) => candidate.name).join(" and ") + (leaders.length > 1 ? " (tie)" : "")
+        : "No votes yet";
+
+      resultList.replaceChildren();
+      candidates.forEach((candidate) => {
+        const count = counts[candidate.id];
+        const percentage = total ? Math.round((count / total) * 100) : 0;
+
+        const row = document.createElement("div");
+        row.className = "result-row";
+        const topline = document.createElement("div");
+        topline.className = "result-topline";
+        const name = document.createElement("span");
+        name.className = "result-name";
+        name.textContent = candidate.name;
+        const countLabel = document.createElement("span");
+        countLabel.className = "result-count";
+        countLabel.textContent = `${count} ${count === 1 ? "vote" : "votes"} · ${percentage}%`;
+
+        const track = document.createElement("div");
+        track.className = "bar-track";
+        track.setAttribute("role", "progressbar");
+        track.setAttribute("aria-label", `${candidate.name}: ${percentage}%`);
+        track.setAttribute("aria-valuemin", "0");
+        track.setAttribute("aria-valuemax", "100");
+        track.setAttribute("aria-valuenow", String(percentage));
+        const fill = document.createElement("div");
+        fill.className = "bar-fill";
+        if (total > 0 && count === highest) fill.classList.add("is-winner");
+        fill.style.width = `${percentage}%`;
+
+        topline.append(name, countLabel);
+        track.append(fill);
+        row.append(topline, track);
+        resultList.append(row);
+      });
+
+      voterList.replaceChildren();
+      votes.forEach((vote) => {
+        const listItem = document.createElement("li");
+        listItem.textContent = vote.voterName || vote.voterKey;
+        voterList.append(listItem);
+      });
+    }
+
+    // Save one ballot per normalized name or member ID; repeat voters can update only their own ballot.
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const voterKey = voterInput.value.trim().toLowerCase();
+      const voterName = voterInput.value.trim();
+      const selected = form.querySelector('input[name="candidate"]:checked');
+
+      if (!voterKey) {
+        setMessage("Enter your name or member ID before voting.", "error");
+        voterInput.focus();
+        return;
+      }
+      if (!selected) {
+        setMessage("Please select a candidate before submitting your vote.", "error");
+        return;
+      }
+
+      try {
+        const votes = getVotes();
+        const existingIndex = votes.findIndex((vote) => vote.voterKey === voterKey);
+        if (editingVoterKey !== null && editingVoterKey !== voterKey) {
+          setMessage("You can only change the vote for the name or ID used to start this change.", "error");
+          return;
+        }
+        if (existingIndex !== -1 && editingVoterKey === null) {
+          setMessage("This name or ID has already voted. Use “Change my vote” if you need to update your choice.", "error");
+          changeVoteButton.hidden = false;
+          return;
+        }
+        if (editingVoterKey === null && votes.length > 0) {
+          setMessage("This device has already cast its one vote. Only the original voter can change it.", "error");
+          return;
+        }
+        if (editingVoterKey !== null && existingIndex === -1) {
+          setMessage("This vote could not be found. Submit a new vote instead.", "error");
+          editingVoterKey = null;
+          voterInput.readOnly = false;
+          submitButton.textContent = "Cast Vote";
+          return;
+        }
+
+        if (editingVoterKey !== null) {
+          votes[existingIndex].candidateId = selected.value;
+        } else {
+          votes.push({ voterKey, voterName, candidateId: selected.value });
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(votes));
+        form.reset();
+        voterInput.readOnly = false;
+        editingVoterKey = null;
+        changeVoteButton.hidden = true;
+        submitButton.textContent = "Cast Vote";
+        setMessage("Your vote has been recorded. Thank you for taking part!", "success");
+        if (!resultsPanel.hidden) renderResults();
+      } catch (error) {
+        console.error("Could not save the vote:", error);
+        setMessage("Your vote could not be saved. Check that browser storage is enabled and try again.", "error");
+      }
+    });
+
+    // Let a repeat voter update only the ballot matching the entered name or ID.
+    changeVoteButton.addEventListener("click", () => {
+      const voterKey = voterInput.value.trim().toLowerCase();
+      if (!voterKey) {
+        setMessage("Enter the name or ID you used to vote first.", "error");
+        voterInput.focus();
+        return;
+      }
+
+      try {
+        if (!getVotes().some((vote) => vote.voterKey === voterKey)) {
+          setMessage("No existing vote was found for this name or ID.", "error");
+          changeVoteButton.hidden = true;
+          return;
+        }
+
+        editingVoterKey = voterKey;
+        voterInput.readOnly = true;
+        changeVoteButton.hidden = true;
+        submitButton.textContent = "Update my vote";
+        setMessage("Select your new choice and submit to update only your vote.", "success");
+      } catch (error) {
+        console.error("Could not find the existing vote:", error);
+        setMessage("Your existing vote could not be loaded from this browser's storage.", "error");
+      }
+    });
+
+    // Show or hide the results summary.
+    document.getElementById("show-results").addEventListener("click", () => {
+      try {
+        renderResults();
+        resultsPanel.hidden = false;
+        resultsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (error) {
+        console.error("Could not load voting results:", error);
+        setMessage("Results could not be loaded from this browser's storage.", "error");
+      }
+    });
+
+    document.getElementById("hide-results").addEventListener("click", () => {
+      resultsPanel.hidden = true;
+    });
+
+    // Keep an open results panel in sync if this page is open in another tab.
+    window.addEventListener("storage", (event) => {
+      if (event.key === STORAGE_KEY && !resultsPanel.hidden) {
+        try {
+          renderResults();
+        } catch (error) {
+          console.error("Could not refresh voting results:", error);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
